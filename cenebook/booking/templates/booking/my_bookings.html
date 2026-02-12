@@ -1,0 +1,65 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.title {
+    color: #ffcc00;
+    margin-bottom: 40px;
+}
+
+.movies-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.movie-card {
+    background-color: #0b1c24;
+    width: 220px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.movie-card h2 {
+    color: #ffcc00;
+    margin-bottom: 15px;
+}
+
+.movie-card p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+
+
+</style>
+
+<div class="booking-card">
+    <h2>🎟️ Booking Details</h2>
+   {% if user.is_authenticated %}
+   {% if booking %}
+    <p>Username: {{ booking.user.username }}</p>
+    <p><strong>Movie:</strong> {{ booking.show.movie.name }}</p>
+    <p><strong>Show Time:</strong> {{ booking.show.show_time }}</p>
+    <p><strong>Payment Amount:</strong> ₹250</p>
+    <hr>
+{% else  %}
+    <p>No bookings found.</p>
+{% endif %}
+
+{%endif%}
+</div>
+
+{% endblock %}

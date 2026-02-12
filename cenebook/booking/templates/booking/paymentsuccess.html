@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Success</title>
+    <style>
+        body {
+            background: #16222a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding-top: 120px;
+        }
+        h1 { color: #00ff99; }
+        a {
+            padding: 12px 20px;
+            background: gold;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>✅ Payment Successful</h1>
+<p>Your ticket has been booked successfully!</p>
+
+<a href="{% url 'my_bookings' %}" class="btn">View My Details</a>
+
+
+</body>
+</html>

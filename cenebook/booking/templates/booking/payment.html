@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment | Cenebook</title>
+    <style>
+        body {
+            background: #0f2027;
+            font-family: Arial;
+            color: white;
+        }
+        .box {
+            width: 400px;
+            margin: 100px auto;
+            background: #203a43;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        h2 { color: gold; }
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            background: gold;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ffd700;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>💳 Payment</h2>
+    <p><strong>Movie:</strong> Dhurandar {{ booking.show.movie.name }}</p>
+    <p>Show Time: {{ show.show_time }}</p>
+    <p>Amount: ₹250</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <select required>
+            <option value="">Select Payment Method</option>
+            <option>UPI</option>
+            <option>Debit Card</option>
+            <option>Credit Card</option>
+            <option>Net Banking</option>
+        </select>
+
+        <input type="text" placeholder="Enter Ref / Card No" required>
+
+        <button type="submit">Pay Now</button>
+    </form>
+
+</div>
+
+</body>
+</html>

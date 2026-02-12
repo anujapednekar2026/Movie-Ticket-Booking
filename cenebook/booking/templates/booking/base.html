@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cenebook - Movie Booking</title>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="/">Home</a>
+    {% if user.is_authenticated %}
+       <!--<a href="{% url 'my_bookings' %}">My Bookings</a>--> 
+        <a href="/logout/">Logout</a>
+    {% else %}
+        <a href="/login/">Login</a>
+        <a href="/signup/">Sign Up</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+<!-- MAIN CONTENT -->
+{% block content %}
+{% endblock %}
+
+<hr>
+<footer>
+    <p>© 2026 Cenebook</p>
+</footer>
+
+</body>
+</html>

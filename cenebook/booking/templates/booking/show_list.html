@@ -1,0 +1,73 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+<style>
+    .show-container {
+display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+   
+}
+
+.show-card {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.show-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(255,204,0,0.3);
+}
+
+.no-show {
+    text-align: center;
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: #ffcc00;
+    color: black;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+}
+</style>
+
+
+
+<div class="show-container">
+    
+    {% for show in shows %}
+        <div class="show-card">
+            <h1>🎬 Shows for {{ movie.name }}</h1>
+            <p>🕒 Time: {{ show.show_time }}</p>
+            <p>💺 Seats Available: {{ show.available_seats }}</p>
+
+            <a href="{% url 'book_seat' show.id %}" method="" class="btn">
+                Book Now
+            </a>
+        </div>
+    {% empty %}
+        <p class="no-show">🚫 No shows available right now</p>
+    {% endfor %}
+
+       
+</div>
+<div class="back-btn">
+         <a href="{% url 'movie_list' %}" class="btn">⬅ Back to Movies</a>
+       </div>
+
+{% endblock %}

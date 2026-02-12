@@ -1,0 +1,65 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+<title>Login 🔐</title>
+
+<style>
+        body {
+            background: #0f2027;
+            background: linear-gradient(to right, #203a43, #2c5364);
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .box {
+            width: 380px;
+            margin: auto;
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+        }
+        .btn {
+            background: #ffcc00;
+            color: black;
+            padding: 12px 25px;
+            border-radius: 20px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        a {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+        .error {
+            color: red;
+        }
+</style>
+<div class="box">
+<h1>🔐 Login</h1>
+
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <!--{{ form.as_p }}-->
+    <input type="text" name="username" placeholder="Enter  Username" required>
+    <input type="password" name="password" placeholder="Enter Password" required>
+    <p></p>
+    <button type="submit">Login</button>
+   
+   
+</form>
+
+<p>Don’t have an account?
+    <a href="{% url 'signup' %}">Sign up</a>
+</p>
+</div>
+{% endblock %}

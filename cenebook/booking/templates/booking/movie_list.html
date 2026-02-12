@@ -1,0 +1,86 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+   <title>Cenebook 🎬</title>
+<style>
+body {
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.title {
+    color: #ffcc00;
+    margin-bottom: 40px;
+}
+
+.movies-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.movie-card {
+    background-color: #0b1c24;
+    width: 220px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.movie-card h2 {
+    color: #ffcc00;
+    margin-bottom: 15px;
+}
+
+.movie-card p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: #ffcc00;
+    color: black;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+}
+footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+ </style>
+</head>
+<body>
+<h1 class="title">🎥 Now Showing on Cenebook</h1>
+
+<div class="movies-container">
+    {% for movie in movies %}
+    <div class="movie-card">
+        <h2>{{ movie.name }}</h2>
+        <p>User: {{ request.user }}</p>
+        <p>Authenticated: {{ request.user.is_authenticated }}</p>
+
+        <p>⏱ Duration: {{ movie.duration }} minutes</p>
+        <p>🌐 Language: {{ movie.language }}</p>
+
+        <a href="{% url 'show_list' movie.id %}" class="btn">View Shows</a>
+    </div>
+    {% empty %}
+            <p class="no-movie">🚫 No movies available right now</p>
+        {% endfor %}
+</div>
+
+    <footer>
+        © 2026 Cenebook | Movie Ticket Booking System
+    </footer>
+{% endblock %}

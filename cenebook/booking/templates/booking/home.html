@@ -1,0 +1,82 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+<style>
+    .hero {
+        background: linear-gradient(to right, #141e30, #243b55);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+        border-radius: 10px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .hero p {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .hero a {
+        background: #ffcc00;
+        color: black;
+        padding: 12px 25px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 25px;
+        transition: 0.3s;
+    }
+
+    .hero a:hover {
+        background: white;
+        color: black;
+    }
+
+    .features {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .feature-box {
+        background: #f5f5f5;
+        padding: 20px;
+        width: 30%;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .feature-box h3 {
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="hero">
+    <h1>🎬 Welcome to Cenebook</h1>
+    <p>Your one-stop platform for booking movie tickets effortlessly</p>
+    <a href="/movie/">🎥 Browse Movies</a>
+</div>
+
+<div class="features">
+    <div class="feature-box">
+        <h3>🎟 Easy Booking</h3>
+        <p>Book tickets in just a few clicks with live seat availability.</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>💳 Secure Payment</h3>
+        <p>Dummy payment simulation for smooth project demonstration.</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>📜 My Bookings</h3>
+        <p>View all your bookings anytime after login.</p>
+    </div>
+</div>
+
+{% endblock %}
